@@ -1,0 +1,67 @@
+
+
+--------------------------------------------------------------------  
+public class Test {
+	public static void main(String[] args) {
+		String s1= new String("Hello");
+		 String s2 =new String("Hello");
+			if (s1==s2) {
+				System.out.println("equals");
+			} else {
+				System.out.println("Not equals");
+			}
+			if (s1.equals(s2)) {
+				System.out.println("Equal");
+			} else {
+				System.out.println("Not Equal");
+			}
+	}
+}
+---------------------------------
+
+public class Test {
+	public static void main(String[] args) {
+		int[] ids = { 102, 204, 320, 450, 675 };
+		for (int id : ids) {
+			if (id == 675) {
+				System.out.println("student found");
+			}
+		}
+	}
+}
+
+-------------------------
+
+
+import java.util.*;
+import java.util.Set;
+
+public class Test {
+	public static void main(String[] args) {
+     Set<Integer> set = new HashSet<>();
+     Arrays.asList(101,204,320,450, 875);
+     System.out.println(set.contains(875));
+		
+	}
+}
+--------------------------------
+//
+
+import java.util.*;
+import java.util.Set;
+
+public class Test {
+	public static void main(String[] args) {
+		   // Instantiate an object of HashSet
+        HashSet<Integer> hs = new HashSet<>();
+
+      	// Adding elements 
+        hs.add(1);
+        hs.add(2);
+        hs.add(1);
+
+        System.out.println("HashSet Size: " + hs.size());
+        System.out.println("Elements in HashSet: " + hs);
+		
+	}
+}
