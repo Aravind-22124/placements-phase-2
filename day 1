@@ -1,0 +1,98 @@
+1.array list using predefined class
+
+import java.util.ArrayList;
+
+public class Placement {
+    public static void main(String[] args) {
+        ArrayList<Integer> sales = new ArrayList<>();
+
+        sales.add(423);
+        sales.add(326);
+        sales.add(223);
+        sales.add(823);
+
+        System.out.println(sales);
+    }
+
+----------------------------------------------------------------------
+2.array for suffix
+import java.util.Arrays;
+
+public class Placement {
+    public static void main(String[] args) {
+    	int[] sales = {100,200,300,400};
+    	int n =sales.length;
+    	long[] suffix = new long[n];
+    	suffix[n-1]=sales[n-1];
+    	
+    	int i;
+    	for(i=n-2;i>=0;i--) {
+    		suffix[i]=suffix[i+1]+ sales[i];
+    	}
+    	System.out.println(Arrays.toString(suffix));
+    }
+}
+------------------------------------------------------------------
+3.array for prefix 
+
+import java.util.Arrays;
+
+public class Placement {
+    public static void main(String[] args) {
+    	int[] sales = {100,200,300,400};
+    	int n =sales.length;
+    	long[] prefix = new long[n];
+    	prefix[0]=sales[0];
+    	
+    	int i;
+    	for(i=1;i<n;i++) {
+    		prefix[i]=prefix[i-1]+ sales[i];
+    	}
+    	System.out.println(Arrays.toString(prefix));
+    }
+}
+---------------------------------------------------------------------
+4.two sum in leetcode 
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = i + 1; j < nums.length; j++) {
+                if (nums[i] + nums[j] == target) {
+                    return new int[] { i, j };
+                }
+            }
+        }
+        return new int[0];
+    }
+}
+--------------------------------------------------------------------
+5.add two numbers 
+class Solution {
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        ListNode result = new ListNode(0);
+        ListNode current = result;
+        int carry = 0;
+
+        while (l1 != null || l2 != null || carry != 0) {
+            int sum = carry;
+
+            if (l1 != null) {
+                sum += l1.val;
+                l1 = l1.next;
+            }
+
+            if (l2 != null) {
+                sum += l2.val;
+                l2 = l2.next;
+            }
+
+            current.next = new ListNode(sum % 10);
+            carry = sum / 10;
+            current = current.next;
+        }
+
+        return result.next;
+    }
+}
+----------------------------------------------------------------------
+5
