@@ -1,0 +1,120 @@
+
+--------------------------------------------------------------------
+5.add two numbers 
+class Solution {
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        ListNode result = new ListNode(0);
+        ListNode current = result;
+        int carry = 0;
+
+        while (l1 != null || l2 != null || carry != 0) {
+            int sum = carry;
+
+            if (l1 != null) {
+                sum += l1.val;
+                l1 = l1.next;
+            }
+
+            if (l2 != null) {
+                sum += l2.val;
+                l2 = l2.next;
+            }
+
+            current.next = new ListNode(sum % 10);
+            carry = sum / 10;
+            current = current.next;
+        }
+
+        return result.next;
+    }
+}
+----------------------------------------------------------------------
+5. two pointer array 
+
+public class Placement {
+    public static void main(String[] args) {
+    	int[] arr = {2,4,6,8,10};
+    	int  target = 10;
+    	int left=0;
+    	int right=arr.length - 1;
+    	
+    	
+    	while(left<right) {
+    		int sum = arr[left]+arr[right];
+    
+    if( sum == target ){
+    	System.out.println(arr[left]+" "+arr[right] );
+    	break;
+    }
+    
+    else if ( sum < target) {
+    	left++;
+    }
+    else {
+    	right--;
+    }
+--------------------------------------------------------------------    
+  6. find the pivot index 
+class Solution {
+    public int pivotIndex(int[] nums) {
+        int total = 0;
+
+        for (int number : nums) {
+            total += number;
+        }
+
+        int leftSum = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            int rightSum = total - leftSum - nums[i];
+
+            if (leftSum == rightSum) {
+                return i;
+            }
+
+            leftSum += nums[i];
+        }
+
+        return -1;
+    }
+}
+-----------------------------------------------------------------------
+7.3sum leet code problem 
+
+import java.util.*;
+
+class Solution {
+    public List<List<Integer>> threeSum(int[] nums) {
+        List<List<Integer>> result = new ArrayList<>();
+        Arrays.sort(nums);
+
+        for (int i = 0; i < nums.length - 2; i++) {
+            if (i > 0 && nums[i] == nums[i - 1]) {
+                continue;
+            }
+
+            for (int left = i + 1, right = nums.length - 1; left < right; ) {
+                int sum = nums[i] + nums[left] + nums[right];
+
+                if (sum == 0) {
+                    result.add(Arrays.asList(nums[i], nums[left], nums[right]));
+                    left++;
+                    right--;
+
+                    for (; left < right && nums[left] == nums[left - 1]; left++) {
+                    }
+                    for (; left < right && nums[right] == nums[right + 1]; right--) {
+                    }
+                } else if (sum < 0) {
+                    left++;
+                } else {
+                    right--;
+                }
+            }
+        }
+
+        return result;
+    }
+}
+
+--------------------------------------------------------------------  
